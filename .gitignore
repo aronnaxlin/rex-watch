@@ -1,0 +1,12 @@
+# internal working docs, not for publication
+BRIEF.md
+RESULT.md
+NOTES*.md
+
+# pre-release snapshot with real webhook URL
+current/
+
+# local debris
+__pycache__/
+*.log
+.venv/

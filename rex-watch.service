@@ -1,0 +1,16 @@
+[Unit]
+Description=Rex agent terminal-state watcher (OSC 7501 -> signed webhook)
+Documentation=https://www.superlogical.com/rex/docs/build/program-status
+# Start after the Rex server when it runs as a user service; harmless otherwise.
+After=rex.service
+
+[Service]
+# %E = $XDG_CONFIG_HOME (~/.config). Values in the env file override these.
+Environment=REX_WEBHOOK_SECRET_FILE=%E/rex-watch/webhook-secret
+EnvironmentFile=-%E/rex-watch/env
+ExecStart=%h/.local/bin/rex-watchd
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=default.target
